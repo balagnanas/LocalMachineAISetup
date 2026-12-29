@@ -4,8 +4,8 @@ Read-only planner for non-trivial, ambiguous, cross-component, architectural, or
 needs a decision-ready implementation plan.
 """
 
-model = "gpt-5.6-sol"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 model_verbosity = "medium"
 sandbox_mode = "read-only"
 

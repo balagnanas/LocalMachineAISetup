@@ -4,7 +4,7 @@ Read-only independent reviewer for substantial or risky changes, focused on corr
 behavioral regressions, and missing verification.
 """
 
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 model_verbosity = "low"
 sandbox_mode = "read-only"

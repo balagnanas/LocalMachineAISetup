@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "9router/ocz/deepseek-v4.1-flash",
+  "model": "9router/smart-coder",
   "default_agent": "build",
   "instructions": [
     "/Users/balasekar/.codex/AGENTS.md",
@@ -517,6 +517,86 @@
           "limit": {
             "context": 200000,
             "output": 64000
+          }
+        },
+        "smart-architect": {
+          "name": "smart-architect",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-architect-free": {
+          "name": "smart-architect-free",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-coder-free": {
+          "name": "smart-coder-free",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-tester": {
+          "name": "smart-tester",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-tester-free": {
+          "name": "smart-tester-free",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
           }
         }
       }
@@ -1260,6 +1340,48 @@
               "reasoningEffort": "max"
             }
           }
+        },
+        "smart-architect": {
+          "name": "smart-architect",
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-architect-free": {
+          "name": "smart-architect-free",
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-coder": {
+          "name": "smart-coder",
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-coder-free": {
+          "name": "smart-coder-free",
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-tester": {
+          "name": "smart-tester",
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-tester-free": {
+          "name": "smart-tester-free",
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
         }
       }
     }
@@ -1268,7 +1390,7 @@
     "explorer": {
       "description": "Fast explorer subagent for codebase exploration",
       "mode": "subagent",
-      "model": "9router/ocz/deepseek-v4.1-flash"
+      "model": "9router/smart-coder-free"
     }
   }
 }
