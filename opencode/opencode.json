@@ -57,6 +57,467 @@
             "context": 200000,
             "output": 32000
           }
+        },
+        "ocg/deepseek-v4.1-flash": {
+          "name": "OCG DeepSeek V4.1 Flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          }
+        },
+        "ocg/deepseek-v4-pro": {
+          "name": "OCG DeepSeek V4 Pro",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          }
+        },
+        "ocg/glm-5.3": {
+          "name": "OCG GLM 5.3",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
+        },
+        "ocg/glm-5.4": {
+          "name": "OCG GLM 5.4",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
+        },
+        "ocg/kimi-k3.2-flash": {
+          "name": "OCG Kimi K3.2 Flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          }
+        },
+        "ocg/kimi-k3.1-pro": {
+          "name": "OCG Kimi K3.1 Pro",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          }
+        },
+        "ocg/iceman-contributor-free": {
+          "name": "OCG Iceman Contributor (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "ocg/beam-contributor": {
+          "name": "OCG Beam Contributor (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "ocg/Jev-1.13-Free": {
+          "name": "OCG Jev 1.13 (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          }
+        },
+        "openrouter/free": {
+          "name": "OpenRouter Free",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          }
+        },
+        "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+          "name": "OR Nemotron 3 Ultra 550B (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          }
+        },
+        "openrouter/nvidia/nemotron-3.5-lightning:free": {
+          "name": "OR Nemotron 3.5 Lightning (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          }
+        },
+        "openrouter/nvidia/nemotron-3.5-super-vl:free": {
+          "name": "OR Nemotron 3.5 Super VL (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
+        },
+        "openrouter/particle-ai/particle-1:free": {
+          "name": "OR Particle 1 (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 943718
+          }
+        },
+        "openrouter/scaledown/toolcall:free": {
+          "name": "OR ScaleDown Toolcall (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 900000
+          }
+        },
+        "openrouter/z-ai/glm-5.3:free": {
+          "name": "OR GLM 5.3 (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 943718
+          }
+        },
+        "oc/big-pickle": {
+          "name": "OC Big Pickle (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "oc/deepseek-v4.1-flash-free": {
+          "name": "OC DeepSeek V4.1 Flash (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "oc/glm-5.3-flash-free": {
+          "name": "OC GLM 5.3 Flash (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "oc/mimo-v2.6-flash-free": {
+          "name": "OC Mimo V2.6 Flash (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "oc/iceman-free": {
+          "name": "OC Iceman (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 262144,
+            "output": 131072
+          }
+        },
+        "oc/beam-free": {
+          "name": "OC Beam (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "oc/nemotron-3.5-super-vl-free": {
+          "name": "OC Nemotron 3.5 Super VL (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "oc/nemotron-3.5-lightning-free": {
+          "name": "OC Nemotron 3.5 Lightning (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 262144,
+            "output": 262144
+          }
+        },
+        "oc/hy4-flash-free": {
+          "name": "OC HY4 Flash (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "oc/muse-ember-1.1-free": {
+          "name": "OC Muse Ember 1.1 (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 270000
+          }
+        },
+        "oc/flint-v1.1-free": {
+          "name": "OC Flint V1.1 (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 262144,
+            "output": 262144
+          }
+        },
+        "oc/subq-savant-1.4-free": {
+          "name": "OC SubQ Savant 1.4 (free)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          }
         }
       }
     }
