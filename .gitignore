@@ -13,7 +13,7 @@ sessions/
 threads/
 browser/
 computer-use/
-plugins/
+/plugins/
 cache/
 logs/
 *.log

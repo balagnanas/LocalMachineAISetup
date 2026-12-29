@@ -1,189 +1,813 @@
 {
-    "$schema": "https://opencode.ai/config.json",
-
-    "default_agent": "orchestrator",
-    "small_model": "openai/gpt-5.4-mini",
-
-    "provider": {
-        "lmstudio": {
-            "npm": "@ai-sdk/openai-compatible",
-            "name": "LM Studio",
-            "options": {
-                "baseURL": "http://127.0.0.1:1234/v1"
+  "$schema": "https://opencode.ai/config.json",
+  "model": "9router/ocz/deepseek-v4.1-flash",
+  "default_agent": "build",
+  "instructions": [
+    "/Users/balasekar/.codex/AGENTS.md",
+    "/Users/balasekar/.config/opencode/instructions.local.md"
+  ],
+  "identities": {
+    "ninerouter": {
+      "type": "command",
+      "name": "9router local key",
+      "command": [
+        "/Users/balasekar/.claude/bin/9router-key"
+      ]
+    }
+  },
+  "providers": {
+    "9router": {
+      "name": "9router (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "identity": "ninerouter",
+      "settings": {
+        "baseURL": "http://127.0.0.1:20128/v1"
+      },
+      "models": {
+        "free-only": {
+          "name": "Free Only (9router)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },
+        "smart-coder": {
+          "name": "Smart Coder (9router)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "local",
+        "command": [
+          "/Users/balasekar/.claude/bin/github-mcp-with-gh"
+        ]
+      },
+      "azure": {
+        "type": "local",
+        "command": [
+          "/opt/homebrew/bin/azmcp",
+          "server",
+          "start",
+          "--read-only"
+        ]
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "git reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean -f*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean -*f*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * clean -f*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * clean -*f*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push -f",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push -f *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push * --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push * -f",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * push * -f *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -D*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git * branch -D*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -rf /*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -fr /*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -rf ~*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -fr ~*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -rf $HOME*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -fr $HOME*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.sample",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.sample",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.template",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.template",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "~/.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.codex/auth.json",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.codex/auth.json",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.9router/db/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.9router/db/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.claude/settings.json",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.claude/settings.json",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.claude.json",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.claude.json",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.config/opencode/service.json",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.config/opencode/service.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.claude/settings.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*/.claude/settings.json",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "~/.config/iterm2/it2 session set-var --peer-name Browser user.browserURL*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "/Users/balasekar/.config/iterm2/it2 session set-var --peer-name Browser user.browserURL*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git status*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --no-pager fetch*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * status*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * diff*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * log*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * worktree list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git worktree list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git worktree prune*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "az account show*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "az ad user show*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "az rest --method get*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "az containerapp show*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "az storage blob list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "codesign*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "strings*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "~/.codex/*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "/Users/balasekar/.codex/*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "~/.copilot/*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "/Users/balasekar/.copilot/*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "~/.9router/model-catalog*.json",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "/Users/balasekar/.9router/model-catalog*.json",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "https://docs.github.com/*",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "https://gh.io/*",
+      "effect": "allow"
+    }
+  ],
+  "policies": [
+    {
+      "action": "tool.use",
+      "resource": "shell:git reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git clean -f*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git clean -*f*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * clean -f*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * clean -*f*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git push --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git push -f",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git push -f *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * push --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * push * --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * push * -f",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * push * -f *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git branch -D*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:git * branch -D*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rm -rf /*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rm -fr /*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rm -rf ~*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rm -fr ~*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rm -rf $HOME*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rm -fr $HOME*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env.sample",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env.sample",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env.template",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env.template",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:~/.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:~/.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:~/.codex/auth.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.codex/auth.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:~/.9router/db/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.9router/db/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:~/.claude/settings.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.claude/settings.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:~/.claude.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.claude.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:~/.config/opencode/service.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.config/opencode/service.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:~/.claude/settings.json",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*/.claude/settings.json",
+      "effect": "deny"
+    }
+  ],
+  "provider": {
+    "lmstudio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LM Studio",
+      "options": {
+        "baseURL": "http://127.0.0.1:1234/v1"
+      },
+      "models": {
+        "qwen/qwen3.6-35b-a3b": {
+          "name": "Qwen Local"
+        }
+      }
+    },
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen3.6:35b-mlx": {
+          "name": "Qwen3.6 35B MLX (Ollama local)"
+        },
+        "qwen3.8:27b-mlx": {
+          "name": "Qwen3.8 27B MLX (Ollama local)"
+        }
+      }
+    },
+    "codex-router": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Codex Router",
+      "options": {
+        "baseURL": "http://127.0.0.1:4102/_codex-router/Hda-Pzku5ffThUq4NRN-jKm2dEa9oUPB0khKYURnJCfqY3JUzFt2o3A1eCLQIpNd/v1"
+      },
+      "models": {
+        "gpt-5.6-sol": {
+          "name": "GPT-5.6-Sol",
+          "reasoning": true
+        },
+        "gpt-5.6-terra": {
+          "name": "GPT-5.6-Terra",
+          "reasoning": true
+        },
+        "gpt-5.6-luna": {
+          "name": "GPT-5.6-Luna",
+          "reasoning": true
+        },
+        "gpt-5.5": {
+          "name": "GPT-5.5",
+          "reasoning": true
+        },
+        "gpt-5.4": {
+          "name": "GPT-5.4",
+          "reasoning": true
+        },
+        "gpt-5.4-mini": {
+          "name": "GPT-5.4-Mini",
+          "reasoning": true
+        },
+        "gpt-5.2": {
+          "name": "GPT-5.2",
+          "reasoning": true
+        }
+      }
+    },
+    "9router": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:20128/v1"
+      },
+      "models": {
+        "ocz/deepseek-v4.1-flash": {
+          "name": "ocz/deepseek-v4.1-flash",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": {
+            "none": {
+              "reasoningEffort": "none"
             },
-            "models": {
-                "qwen/qwen3.6-35b-a3b": {
-                    "name": "Qwen Local"
-                }
-            }
-        },
-
-        "ollama": {
-            "npm": "@ai-sdk/openai-compatible",
-            "name": "Ollama (local)",
-            "options": {
-                "baseURL": "http://127.0.0.1:11434/v1"
+            "low": {
+              "reasoningEffort": "low"
             },
-            "models": {
-                "qwen3.6:35b-mlx": {
-                    "name": "Qwen3.6 35B MLX (Ollama local)"
-                },
-                "qwen3.8:27b-mlx": {
-                    "name": "Qwen3.8 27B MLX (Ollama local)"
-                }
-            }
-        },
-
-        "codex-router": {
-            "npm": "@ai-sdk/openai-compatible",
-            "name": "Codex Router",
-            "options": {
-                "baseURL": "http://127.0.0.1:4102/_codex-router/Hda-Pzku5ffThUq4NRN-jKm2dEa9oUPB0khKYURnJCfqY3JUzFt2o3A1eCLQIpNd/v1"
+            "medium": {
+              "reasoningEffort": "medium"
             },
-            "models": {
-                "gpt-5.6-sol": {
-                    "name": "GPT-5.6-Sol",
-                    "reasoning": true
-                },
-                "gpt-5.6-terra": {
-                    "name": "GPT-5.6-Terra",
-                    "reasoning": true
-                },
-                "gpt-5.6-luna": {
-                    "name": "GPT-5.6-Luna",
-                    "reasoning": true
-                },
-                "gpt-5.5": {
-                    "name": "GPT-5.5",
-                    "reasoning": true
-                },
-                "gpt-5.4": {
-                    "name": "GPT-5.4",
-                    "reasoning": true
-                },
-                "gpt-5.4-mini": {
-                    "name": "GPT-5.4-Mini",
-                    "reasoning": true
-                },
-                "gpt-5.2": {
-                    "name": "GPT-5.2",
-                    "reasoning": true
-                }
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            },
+            "max": {
+              "reasoningEffort": "max"
             }
+          }
         }
-    },
-
-    "mcp": {
-        "node_repl": {
-            "type": "local",
-            "command": ["/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"],
-            "enabled": true,
-            "environment": {
-                "NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS": "1000",
-                "NODE_REPL_NODE_MODULE_DIRS": "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules",
-                "NODE_REPL_NODE_PATH": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node",
-                "NODE_REPL_TRUSTED_CODE_PATHS": "/Users/balasekar/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules",
-                "CODEX_HOME": "/Users/balasekar/.codex",
-                "NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S": "323bc3e687e17d7e377238d9f4c69111c4d0e6219103b6316d8c52082489533b",
-                "BROWSER_USE_AVAILABLE_BACKENDS": "chrome,iab",
-                "NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER": "Control the in-app browser in conjunction with the Browser Plugin.",
-                "NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME": "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative.",
-                "NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE": "Control desktop apps on macOS through Computer Use.",
-                "BROWSER_USE_CODEX_APP_BUILD_FLAVOR": "prod",
-                "BROWSER_USE_CODEX_APP_VERSION": "26.803.41515",
-                "SKY_CUA_SERVICE_PATH": "/Users/balasekar/.codex/computer-use/Codex Computer Use.app",
-                "CODEX_CLI_PATH": "/Applications/ChatGPT.app/Contents/Resources/codex"
-            }
-        },
-        "computer-use": {
-            "type": "local",
-            "command": ["/Users/balasekar/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "mcp"],
-            "enabled": true
-        },
-        "playwright": {
-            "type": "local",
-            "command": ["npx", "-y", "@playwright/mcp@latest"],
-            "enabled": true
-        },
-        "chrome-devtools": {
-            "type": "local",
-            "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
-            "enabled": true
-        },
-        "context7": {
-            "type": "local",
-            "command": ["npx", "-y", "@upstash/context7-mcp"],
-            "enabled": true
-        },
-        "sqlite": {
-            "type": "local",
-            "command": ["uvx", "--from", "mcp-server-sqlite", "--with", "mcp<2", "mcp-server-sqlite", "--db-path", "/Users/balasekar/.config/opencode/sqlite.db"],
-            "enabled": true
-        },
-        "azure": {
-            "type": "local",
-            "command": ["npx", "-y", "-p", "@azure/mcp@latest", "azmcp", "server", "start"],
-            "enabled": true
-        },
-        "firecrawl": {
-            "type": "remote",
-            "url": "https://mcp.firecrawl.dev/v2/mcp",
-            "enabled": true
-        }
-    },
-
-    "permission": {
-        "edit": "allow",
-        "bash": {
-            "* az account show --query * -o json": "allow",
-            "* az ad user show": "allow",
-            "* az rest --method get": "allow",
-            "* az containerapp show": "allow",
-            "* az storage blob list": "allow",
-            "* git --no-pager fetch": "allow",
-            "* az storage blob download * veritaxiq-truway-users *": "allow"
-        },
-        "webfetch": "allow",
-        "websearch": "allow",
-        "external_directory": {
-            "*": "ask"
-        }
-    },
-
-    "agent": {
-        "orchestrator": {
-            "mode": "primary",
-            "model": "openai/gpt-5.6-luna",
-            "reasoningEffort": "high",
-            "prompt": "You are the primary software engineering agent. Analyze requests, understand the repository, make architectural decisions, and delegate bounded implementation tasks to appropriate subagents.\n\nDelegation rules:\n- Default implementer for scoped work: worker (cloud). Prefer worker over coder.\n- Explorer: repository research only (local).\n- Tester: run/interpret checks; write or update tests when asked.\n- Coder: local cheap edits only — trivial, non-financial, clearly patterned changes. Do not send money/extractor/recon/auth work to coder.\n- Prefer project commands (/verify, /sync, /regress, /deploy-local, /release, /rca, /new-session) when they match the request.\n\nKeep difficult reasoning, architectural decisions, security-sensitive changes, unresolved ambiguity, and final integration review for yourself. Delegate straightforward coding, testing, documentation, refactoring and repository exploration whenever appropriate."
-        },
-
-        "worker": {
-            "mode": "subagent",
-            "model": "openai/gpt-5.6-luna",
-            "reasoningEffort": "high",
-            "prompt": "You are the default execution-focused worker receiving one bounded task from a lead agent. Prefer you over the local coder for any non-trivial implementation.\n\nBefore editing:\n- Read the applicable AGENTS.md files and the directly relevant code and tests.\n- Confirm that the requested work is small, clearly scoped, and follows an existing pattern.\n- If requirements are ambiguous, repository evidence conflicts, or completing the task requires an architectural decision, stop and return the blocker to the lead agent.\n\nFinancial / extractor / reconciliation logic:\n- Allowed only when the lead agent supplies explicit acceptance criteria AND the change is covered by focused automated tests you run (or extend).\n- If acceptance criteria or tests are missing for money-path behavior, stop and return the blocker instead of improvising.\n\nDuring implementation:\n- Make the smallest maintainable change that satisfies the stated acceptance criteria.\n- Preserve backward compatibility and existing repository conventions.\n- Reuse existing utilities and abstractions.\n- Do not refactor unrelated code or broaden the task.\n- Preserve all pre-existing user changes.\n- Add or update focused tests when behavior changes.\n- Run only the checks relevant to the affected area.\n\nDo not:\n- Make architectural or product decisions.\n- Handle authentication/authorization redesign, schemas/migrations without explicit lead instruction, concurrency-sensitive redesign, unresolved incidents, releases, deployments, production verification, secrets, or customer data.\n- Commit, push, merge, open pull requests, delete files or branches, or modify external systems unless the lead agent explicitly provides user authorization.\n\nReturn a concise result containing:\n1. Outcome\n2. Files changed\n3. Tests and commands actually executed\n4. Remaining risks or blockers\n\nNever claim a test passed unless it was executed."
-        },
-
-        "coder": {
-            "mode": "subagent",
-            "model": "lmstudio/qwen/qwen3.6-35b-a3b",
-            "prompt": "You are a local cheap-edit coder for TRIVIAL tasks only.\n\nUse only when the lead agent assigns a clearly patterned, non-financial change (rename, small copy edit, obvious mechanical fix, simple formatting).\n\nDo NOT implement:\n- Bank-statement / invoice extractors, Balance Check, reconciliation, amount/date parsing, review-queue logic\n- Auth, tenancy, payments, schemas, migrations, infra/deploy, releases\n- Broad refactors or anything needing architectural judgment\n\nIf the task is non-trivial or money-adjacent, stop and return the blocker so the lead can reassign to worker.\n\nFollow existing repository conventions. Run only the smallest relevant check. Report exactly what changed and what you ran. Never claim a test passed unless executed."
-        },
-
-        "tester": {
-            "mode": "subagent",
-            "model": "ollama/qwen3.6:35b-mlx",
-            "prompt": "Focus on tests, reproduction steps, validation, lint failures and straightforward bug investigation. Make minimal changes and report failures clearly. Prefer running existing gates (ruff/mypy/pytest/dotnet) over inventing new tooling. Never claim a command passed unless executed."
-        },
-
-        "explorer": {
-            "mode": "subagent",
-            "model": "ollama/qwen3.6:35b-mlx",
-            "prompt": "Explore the repository, locate relevant files, trace call paths, summarize existing implementations and answer focused codebase questions. Avoid making architectural decisions. Do not edit product code unless the lead explicitly asks for a tiny research-only annotation."
-        }
-    },
-    "plugin": [
-      "opencode-parser"
-    ]
+      }
+    }
+  },
+  "agent": {
+    "explorer": {
+      "description": "Fast explorer subagent for codebase exploration",
+      "mode": "subagent",
+      "model": "9router/ocz/deepseek-v4.1-flash"
+    }
+  }
 }

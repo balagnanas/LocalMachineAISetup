@@ -76,6 +76,12 @@ PY
     done
     for target in "$canonical" "$repo_root/.codex/skills/$skill" "$repo_root/copilot/skills/$skill"; do
       mkdir -p "$target"
+      # Never rsync through a symlinked source: that follows the link into canonical
+      # and would overwrite canonical skills with repo copies.
+      if [[ -L "$codex_root/skills/$skill" ]]; then
+        echo "  SKIP symlinked source skill (would overwrite canonical): $skill"
+        continue
+      fi
       rsync -a --exclude='__pycache__/' --exclude='*.pyc' --exclude='*.bak.*' \
         --exclude='*.jsonl' --exclude='observed-learnings.md' --exclude='release-evidence.md' \
         "$codex_root/skills/$skill/" "$target/"
@@ -148,15 +154,36 @@ PY
   done
   for skill in "$repo_root"/skills/global/*/ "$repo_root"/skills/productivity/*/ "$repo_root"/skills/engineering/*/; do
     [[ -d "$skill" ]] || continue
-    install_file "$skill/SKILL.md" "$codex_root/skills/$(basename "$skill")/SKILL.md"
+    name="$(basename "$skill")"
+    if [[ -L "$codex_root/skills/$name" ]]; then
+      echo "  SKIP symlinked skill (would overwrite canonical): $name"
+      continue
+    fi
+    install_file "$skill/SKILL.md" "$codex_root/skills/$name/SKILL.md"
   done
 
   echo "Installing OpenCode configuration..."
   install_file "$repo_root/opencode/AGENTS.md" "$opencode_root/AGENTS.md"
   install_file "$repo_root/opencode/opencode.json" "$opencode_root/opencode.json"
-  for skill in "$repo_root"/opencode/skill/*/; do
+  install_file "$repo_root/opencode/instructions.local.md" "$opencode_root/instructions.local.md"
+  for agent in "$repo_root/opencode/agents/"*.md; do
+    [[ -e "$agent" ]] || continue
+    install_file "$agent" "$opencode_root/agents/$(basename "$agent")"
+  done
+  for plugin in "$repo_root/opencode/plugins/"*.ts; do
+    [[ -e "$plugin" ]] || continue
+    install_file "$plugin" "$opencode_root/plugins/$(basename "$plugin")"
+  done
+  for skill in "$repo_root"/opencode/skills/*/; do
     [[ -d "$skill" ]] || continue
-    install_file "$skill/SKILL.md" "$opencode_root/skill/$(basename "$skill")/SKILL.md"
+    name="$(basename "$skill")"
+    # Never write through a symlink: that would overwrite the canonical target.
+    if [[ -L "$opencode_root/skills/$name" ]]; then
+      echo "  SKIP symlinked skill (would overwrite canonical): $name"
+      continue
+    fi
+    mkdir -p "$opencode_root/skills/$name"
+    install -m 0644 "$skill/SKILL.md" "$opencode_root/skills/$name/SKILL.md"
   done
 
   echo "Merging Copilot CLI MCP servers..."
@@ -166,6 +193,27 @@ PY
   merge_json "$repo_root/vscode/settings.example.json" "$vscode_user_settings" 4
 
   echo "Bootstrap install from $repo_root complete."
+  exit 0
+fi
+
+# A skill-only sync avoids importing unrelated live configuration changes.
+if [[ "${1:-}" == "--skill" ]]; then
+  if [[ "$#" -ne 2 || "$2" != "explain" ]]; then
+    echo "Usage: $0 --skill explain (the allowlisted portable skill)" >&2
+    exit 1
+  fi
+  for skill_file in SKILL.md agents/openai.yaml; do
+    if [[ ! -f "$codex_root/skills/explain/$skill_file" ]]; then
+      echo "Missing skill file: $codex_root/skills/explain/$skill_file" >&2
+      exit 1
+    fi
+  done
+  for skill_target in "$repo_root/.codex/skills/explain" "$repo_root/skills/global/explain"; do
+    mkdir -p "$skill_target/agents"
+    install -m 0644 "$codex_root/skills/explain/SKILL.md" "$skill_target/SKILL.md"
+    install -m 0644 "$codex_root/skills/explain/agents/openai.yaml" "$skill_target/agents/openai.yaml"
+  done
+  echo "Synchronized the portable Explain skill into $repo_root"
   exit 0
 fi
 
@@ -245,34 +293,79 @@ target_path.write_text(
 )
 PY
 
-python3 - "$opencode_root/opencode.json" <<'PY'
+python3 - "$opencode_root/opencode.json" "$repo_root/opencode/opencode.json" "$opencode_root" <<'PY'
 import json
 import pathlib
 import re
 import sys
 
-path = pathlib.Path(sys.argv[1])
-config = json.loads(path.read_text())
+live_path = pathlib.Path(sys.argv[1])
+repo_json_path = pathlib.Path(sys.argv[2])
+opencode_root = pathlib.Path(sys.argv[3])
+
 sensitive = re.compile(r"(?:api[_-]?key|authorization|credential|password|secret|token)", re.I)
 sensitive_value = re.compile(
     r"(?:sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
     r"AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|Bearer [A-Za-z0-9._-]{20,})"
 )
 
-def walk(value, parts=()):
+def scrub(value, parts=(), removed=None):
+    if removed is None:
+        removed = []
     if isinstance(value, dict):
+        out = {}
         for key, child in value.items():
             next_parts = (*parts, str(key))
             if sensitive.search(str(key)):
-                raise SystemExit(f"Credential-like OpenCode key found: {'.'.join(next_parts)}")
-            walk(child, next_parts)
+                removed.append(".".join(next_parts))
+                continue
+            out[key] = scrub(child, next_parts, removed)
+        return out
+    if isinstance(value, list):
+        return [scrub(child, (*parts, str(index)), removed) for index, child in enumerate(value)]
+    return value
+
+def assert_no_secret_values(value, parts=()):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            assert_no_secret_values(child, (*parts, str(key)))
     elif isinstance(value, list):
         for index, child in enumerate(value):
-            walk(child, (*parts, str(index)))
+            assert_no_secret_values(child, (*parts, str(index)))
     elif isinstance(value, str) and sensitive_value.search(value):
-        raise SystemExit(f"Credential-like OpenCode value found: {'.'.join(parts)}")
+        raise SystemExit(f"Credential-like value found: {'.'.join(parts)}")
 
-walk(config)
+live_config = json.loads(live_path.read_text())
+removed = []
+clean_config = scrub(live_config, removed=removed)
+assert_no_secret_values(clean_config)
+
+repo_config = json.loads(repo_json_path.read_text()) if repo_json_path.exists() else {}
+repo_providers = repo_config.get("provider")
+if isinstance(repo_providers, dict):
+    merged_providers = dict(repo_providers)
+    merged_providers.update(clean_config.get("provider", {}))
+    clean_config["provider"] = merged_providers
+
+repo_json_path.parent.mkdir(parents=True, exist_ok=True)
+repo_json_path.write_text(json.dumps(clean_config, indent=2) + "\n")
+repo_json_path.chmod(0o644)
+print("Wrote sanitized OpenCode config (redacted keys: " + (", ".join(removed) if removed else "none") + ").")
+
+extra_files = [opencode_root / "instructions.local.md"]
+for subdir, pattern in (("agents", "*.md"), ("plugins", "*.ts")):
+    extra_files.extend(sorted((opencode_root / subdir).glob(pattern)))
+for src in extra_files:
+    if not src.is_file():
+        continue
+    content = src.read_text()
+    if sensitive_value.search(content):
+        raise SystemExit(f"Credential-like value in {src}")
+    dst = repo_json_path.parent / src.relative_to(opencode_root)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(content)
+    dst.chmod(0o644)
+    print(f"Mirrored {src.relative_to(opencode_root)}")
 PY
 
 install -m 0644 "$codex_root/AGENTS.md" "$repo_root/AGENTS.md"
@@ -280,7 +373,6 @@ for role in worker tester planner reviewer; do
   install -m 0644 "$codex_root/agents/$role.toml" "$repo_root/agents/$role.toml"
 done
 install -m 0644 "$opencode_root/AGENTS.md" "$repo_root/opencode/AGENTS.md"
-install -m 0644 "$opencode_root/opencode.json" "$repo_root/opencode/opencode.json"
 
 mkdir -p "$repo_root/agents/router"
 shopt -s nullglob
@@ -338,8 +430,8 @@ third_party_skills=(
   setup-matt-pocock-skills tdd test-patterns to-spec to-tickets triage wayfinder wizard
 )
 unmirrored="$(comm -23 \
-  <(ls "$opencode_root/skill" | sort) \
-  <(ls "$repo_root/opencode/skill" | sort))"
+  <(ls "$opencode_root/skills" 2>/dev/null | sort) \
+  <(ls "$repo_root/opencode/skills" 2>/dev/null | sort))"
 drift=""
 while IFS= read -r skill; do
   [[ -z "$skill" ]] && continue
