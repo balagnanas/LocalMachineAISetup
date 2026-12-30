@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "9router/smart-coder",
-  "default_agent": "build",
+  "default_agent": "general",
   "instructions": [
     "/Users/balasekar/.codex/AGENTS.md",
     "/Users/balasekar/.config/opencode/instructions.local.md"

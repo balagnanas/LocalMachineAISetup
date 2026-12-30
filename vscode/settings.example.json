@@ -1,9 +1,10 @@
 {
     "git.autofetch": true,
     "git.enableSmartCommit": true,
-    "workbench.sideBar.location": "right",
     "git.confirmSync": false,
     "chat.tools.terminal.autoApprove": {
         "git worktree": true
-    }
+    },
+    "github.copilot.chat.anthropic.tools.websearch.enabled": true,
+    "chat.subagents.defaultToAuto": true
 }
