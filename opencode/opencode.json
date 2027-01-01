@@ -551,6 +551,7 @@
             "output": 32000
           }
         },
+        "factory-opencode-free": {"name": "factory-opencode-free", "capabilities": {"tools": true, "input": ["text"]}},
         "smart-coder-free": {
           "name": "smart-coder-free",
           "capabilities": {
@@ -1362,6 +1363,7 @@
             "output": 32000
           }
         },
+        "factory-opencode-free": {"name": "factory-opencode-free"},
         "smart-coder-free": {
           "name": "smart-coder-free",
           "limit": {
